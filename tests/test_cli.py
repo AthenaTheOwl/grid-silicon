@@ -51,6 +51,16 @@ def test_live_cli_blocks_without_fixture_mode() -> None:
     assert "live ERCOT fetch is not enabled" in (result.stderr + result.stdout)
 
 
+def test_system_load_reports_measured_aggregate_separately_from_projects() -> None:
+    result = subprocess.run([sys.executable, "-m", "grid_silicon", "system-load"],
+                            check=True, capture_output=True, text=True)
+    assert "2026-09 9,456 4,132 5,324" in " ".join(result.stdout.split())
+    assert "2026-10 9,456 5,115 4,341" in " ".join(result.stdout.split())
+    assert "Individual peaks can occur at different times" in result.stdout
+    assert "2026-11-17" in result.stdout
+    assert "Lone Star" not in result.stdout
+
+
 def _ingest(fixture_dir: Path, tmp_path: Path) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [

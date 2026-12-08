@@ -42,6 +42,8 @@ if not rows:
 
 iso = rows[0].get("iso", "?").upper()
 st.subheader(f"{iso} large-load realness — {month}")
+if all(r.get("source_mode") == "fixture" for r in rows):
+    st.caption("Illustrative project fixture. The measured ERCOT system series appears below.")
 
 total_announced = sum(r.get("mw_announced", 0) for r in rows)
 total_energized = sum(r.get("mw_observed_energized", 0) for r in rows)
@@ -90,6 +92,19 @@ if shown:
                 f"- **{ev.get('category')}** (weight {ev.get('weight')}): {ev.get('label')}  \n"
                 f"  source: {ev.get('source_url')}"
             )
+
+st.subheader("ERCOT approved capacity and measured load")
+system = json.loads((REPO / "data/ercot-approved-load.json").read_text(encoding="utf-8"))
+st.caption(system["scope"])
+st.dataframe(
+    [
+        {"month": row["month"], "approved MW": row["approved_mw"],
+         "sum of monthly peaks (MW)": row["observed_peak_sum_mw"],
+         "remainder (MW)": row["approved_mw"] - row["observed_peak_sum_mw"]}
+        for row in reversed(system["observations"])
+    ], hide_index=True, use_container_width=True,
+)
+st.markdown(f"[{system['source_title']}]({system['source_url']})")
 
 # ---------------------------------------------------------------------------
 # Run the real scoring engine live. This is not a viewer — the sliders below
@@ -149,7 +164,7 @@ except Exception as exc:  # pragma: no cover - defensive for cloud import differ
     st.info(f"interactive scoring needs the package importable ({exc}). the committed report above still renders.")
 
 st.caption(
-    "v0.1 ships one ERCOT fixture month. the model + scoring live in `src/grid_silicon/`; "
+    "the May and June project fixtures illustrate the scorer in `src/grid_silicon/`; "
     "the table reads the committed `reports/*.jsonl` and the scorer above is the real engine. "
     "repo: github.com/AthenaTheOwl/grid-silicon"
 )

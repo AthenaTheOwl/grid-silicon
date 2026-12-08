@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
 from .ercot import (
@@ -26,6 +27,19 @@ def _latest_report(root: Path) -> Path | None:
     return reports[-1] if reports else None
 
 
+def _run_system_load(_args: argparse.Namespace) -> int:
+    path = _repo_root() / "data/ercot-approved-load.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    print(data["scope"])
+    print(f"{'month':<9}{'approved MW':>13}{'sum of peaks MW':>18}{'remainder MW':>16}")
+    for row in data["observations"]:
+        approved = row["approved_mw"]
+        observed = row["observed_peak_sum_mw"]
+        print(f"{row['month']:<9}{approved:>13,}{observed:>18,}{approved - observed:>16,}")
+    print(f"Source: {data['source_title']} ({data['published_on']})\n{data['source_url']}")
+    return 0
+
+
 def _run_show(args: argparse.Namespace) -> int:
     """Print a readable, ranked view of a generated report (no args needed)."""
     root = _repo_root()
@@ -40,6 +54,8 @@ def _run_show(args: argparse.Namespace) -> int:
         raise SystemExit(f"{path} has no report rows")
     rows.sort(key=lambda r: r.get("phantom_mw", 0), reverse=True)
     print(f"grid-silicon — datacenter-load realness, {path.stem} ({rows[0].get('iso', '?').upper()})")
+    if all(r.get("source_mode") == "fixture" for r in rows):
+        print("Illustrative project fixture. Read ERCOT's published system observations with `system-load`.")
     print(f"{len(rows)} project(s), ranked by phantom MW (announced minus observed-energized)\n")
     header = f"{'project':<28} {'county':<10} {'announced':>10} {'energized':>10} {'phantom':>9} {'realness':>9}  status"
     print(header)
@@ -204,6 +220,8 @@ def build_parser() -> argparse.ArgumentParser:
     show = sub.add_parser("show", help="print a readable ranked view of the latest report")
     show.add_argument("--report", default=None, help="path to a report jsonl (default: latest under reports/)")
     show.set_defaults(func=_run_show)
+    system = sub.add_parser("system-load", help="show ERCOT's measured aggregate load and approved MW by month")
+    system.set_defaults(func=_run_system_load)
     compare = sub.add_parser("compare", help="compare two monthly reports by project_id")
     compare.add_argument("--before", required=True, help="earlier reports/<month>.jsonl file")
     compare.add_argument("--after", required=True, help="later reports/<month>.jsonl file")

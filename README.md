@@ -1,22 +1,23 @@
 # grid-silicon
 
-A datacenter is announced as 1,200 megawatts. One hundred twenty are actually
-energized. The other 1,080 live on a form. grid-silicon scores the difference.
+In September and October 2026, ERCOT had approved the same 9,456 MW of large load
+to energize. The sum of the individual loads' monthly peaks rose from 4,132 MW
+to 5,115 MW. That 983 MW increase was visible in metered demand even though the
+approval total stood still. [ERCOT's October operational overview, p. 9](https://www.ercot.com/files/docs/2026/11/17/ERCOT-Monthly-Operational-Overview-October-2026.pdf#page=9)
 
 ## What it does
 
-Half the gigawatts in the headlines do not exist yet. SemiAnalysis figures 311 of
-the 410 GW sitting in the ERCOT large-load queue are phantom — names in a database,
-not load on a wire. PJM's December 2025 capacity auction still cleared 6.6 GW short.
-Transformers run four to five years out. The interesting number in infrastructure
-right now is the gap between what got announced and what got built, and the public
-signals that would close it — satellite, permits, queue status, equipment orders —
-sit in separate places where nobody has added them up.
+Run `python -m grid_silicon system-load` for the eleven monthly observations
+ERCOT published on November 17. Each load can reach its peak at a different
+hour. The series includes all approved large loads. It cannot tell you a
+specific data center's draw, its average utilization or ERCOT's coincident peak.
 
-grid-silicon adds them up. It takes a published large-load project, scores it 0 to
-100 on how real it is, and shows the five sourced pieces of evidence behind the
-score. v0.1 ships two ERCOT months as checked-in reports. The model and the scorer
-are the point; the data adapter is deliberately small.
+The separate project scorer runs on two illustrative monthly fixtures. Its
+Lone Star campus combines queue status, permits, equipment and an energization
+observation into a 0–100 score. ERCOT's December 3 notice limits location in
+authorized data-center survey disclosures to county. Multiple projects can
+share a county, so county alone cannot tie an ERCOT observation to this campus.
+[ERCOT disclosure notice](https://www.ercot.com/services/comm/mkt_notices/M-B112026-02)
 
 It refuses to fetch the live ERCOT portal, by the way. The portal wants terms
 acceptance and API registration, which is a human's signature, not a script's. So
@@ -31,15 +32,16 @@ python -m grid_silicon show
 ```
 
 ```
-grid-silicon — datacenter-load realness, 2026-05 (ERCOT)
+grid-silicon — datacenter-load realness, 2026-06 (ERCOT)
+Illustrative project fixture. Read ERCOT's published system observations with `system-load`.
 1 project(s), ranked by phantom MW (announced minus observed-energized)
 
 project                      county      announced  energized   phantom  realness  status
 -----------------------------------------------------------------------------------------
-Lone Star Compute Campus     Ellis          1200MW      120MW    1080MW       37/100  under_ercot_review
+Lone Star Compute Campus     Ellis          1200MW      360MW     840MW       61/100  planning_studies_approved
 
-biggest gap: Lone Star Compute Campus in Ellis county — 1080MW announced but not
-yet energized (5 sourced evidence rows). realness 37/100.
+biggest gap: Lone Star Compute Campus in Ellis county — 840MW announced but not
+yet energized (5 sourced evidence rows). realness 61/100.
 ```
 
 Ranked by phantom MW, worst offender first. A project at the top of that list is an
