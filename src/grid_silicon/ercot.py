@@ -7,6 +7,18 @@ from pathlib import Path
 
 from .models import EnergizationObservation, EvidenceItem, QueueProject
 
+
+def compare_system_load(observations: list[dict], start: str, end: str) -> str:
+    by_month = {row["month"]: row for row in observations}
+    if start not in by_month or end not in by_month or start >= end:
+        raise ValueError("Choose two available months in chronological order.")
+    first, last = by_month[start], by_month[end]
+    approved = last["approved_mw"] - first["approved_mw"]
+    peaks = last["observed_peak_sum_mw"] - first["observed_peak_sum_mw"]
+    return (f"{start} to {end}: approved {approved:+,} MW, "
+            f"sum of individual peaks {peaks:+,} MW, "
+            f"remainder {approved - peaks:+,} MW.")
+
 REQUIRED_QUEUE_COLUMNS = {
     "project_id_raw",
     "project_name",

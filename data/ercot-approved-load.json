@@ -2,6 +2,7 @@
   "source_url": "https://www.ercot.com/files/docs/2026/11/17/ERCOT-Monthly-Operational-Overview-October-2026.pdf#page=9",
   "source_title": "ERCOT Monthly Operational Overview, October 2026, page 9",
   "published_on": "2026-11-17",
+  "november_source": "https://www.ercot.com/files/docs/2026/12/17/ERCOT-Monthly-Operational-Overview-November-2026.pdf#page=9",
   "scope": "All ERCOT large loads approved to energize. Observed MW sum each load's own monthly peak. Individual peaks can occur at different times.",
   "observations": [
     {"month": "2025-12", "approved_mw": 8786, "observed_peak_sum_mw": 4011},
@@ -14,6 +15,7 @@
     {"month": "2026-07", "approved_mw": 9326, "observed_peak_sum_mw": 4370},
     {"month": "2026-08", "approved_mw": 9456, "observed_peak_sum_mw": 4343},
     {"month": "2026-09", "approved_mw": 9456, "observed_peak_sum_mw": 4132},
-    {"month": "2026-10", "approved_mw": 9456, "observed_peak_sum_mw": 5115}
+    {"month": "2026-10", "approved_mw": 9456, "observed_peak_sum_mw": 5115},
+    {"month": "2026-11", "approved_mw": 9456, "observed_peak_sum_mw": 4833}
   ]
 }

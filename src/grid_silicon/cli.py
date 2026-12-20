@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from .ercot import (
+    compare_system_load,
     default_fixture_dir,
     load_evidence,
     load_observations,
@@ -27,16 +28,22 @@ def _latest_report(root: Path) -> Path | None:
     return reports[-1] if reports else None
 
 
-def _run_system_load(_args: argparse.Namespace) -> int:
+def _run_system_load(args: argparse.Namespace) -> int:
     path = _repo_root() / "data/ercot-approved-load.json"
     data = json.loads(path.read_text(encoding="utf-8"))
     print(data["scope"])
+    if args.compare:
+        try:
+            print(compare_system_load(data["observations"], *args.compare))
+        except ValueError as exc:
+            raise SystemExit(str(exc)) from exc
     print(f"{'month':<9}{'approved MW':>13}{'sum of peaks MW':>18}{'remainder MW':>16}")
     for row in data["observations"]:
         approved = row["approved_mw"]
         observed = row["observed_peak_sum_mw"]
         print(f"{row['month']:<9}{approved:>13,}{observed:>18,}{approved - observed:>16,}")
     print(f"Source: {data['source_title']} ({data['published_on']})\n{data['source_url']}")
+    print(f"November observation (published 2026-12-17): {data['november_source']}")
     return 0
 
 
@@ -221,6 +228,7 @@ def build_parser() -> argparse.ArgumentParser:
     show.add_argument("--report", default=None, help="path to a report jsonl (default: latest under reports/)")
     show.set_defaults(func=_run_show)
     system = sub.add_parser("system-load", help="show ERCOT's measured aggregate load and approved MW by month")
+    system.add_argument("--compare", nargs=2, metavar=("START", "END"), help="compare months in YYYY-MM format")
     system.set_defaults(func=_run_system_load)
     compare = sub.add_parser("compare", help="compare two monthly reports by project_id")
     compare.add_argument("--before", required=True, help="earlier reports/<month>.jsonl file")

@@ -1,14 +1,15 @@
 # grid-silicon
 
-In September and October 2026, ERCOT had approved the same 9,456 MW of large load
-to energize. The sum of the individual loads' monthly peaks rose from 4,132 MW
-to 5,115 MW. That 983 MW increase was visible in metered demand even though the
-approval total stood still. [ERCOT's October operational overview, p. 9](https://www.ercot.com/files/docs/2026/11/17/ERCOT-Monthly-Operational-Overview-October-2026.pdf#page=9)
+Texas large loads had approval to draw 9,456 MW in September, October and November.
+Their individual monthly peaks summed to 4,132 MW, then 5,115 MW, then 4,833 MW.
+October's 983 MW rise gave back 282 MW in November. A planner using approved MW
+alone would have missed both moves. [October overview, p. 9](https://www.ercot.com/files/docs/2026/11/17/ERCOT-Monthly-Operational-Overview-October-2026.pdf#page=9) · [November overview, p. 9](https://www.ercot.com/files/docs/2026/12/17/ERCOT-Monthly-Operational-Overview-November-2026.pdf#page=9)
 
 ## What it does
 
-Run `python -m grid_silicon system-load` for the eleven monthly observations
-ERCOT published on November 17. Each load can reach its peak at a different
+Run `python -m grid_silicon system-load --compare 2026-10 2026-11` or choose two
+months in the dashboard. The twelve observations span December 2025 through
+November 2026. Each load can reach its peak at a different
 hour. The series includes all approved large loads. It cannot tell you a
 specific data center's draw, its average utilization or ERCOT's coincident peak.
 

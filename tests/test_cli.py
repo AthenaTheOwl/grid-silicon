@@ -61,6 +61,13 @@ def test_system_load_reports_measured_aggregate_separately_from_projects() -> No
     assert "Lone Star" not in result.stdout
 
 
+def test_compare_approved_and_observed_load():
+    command = [sys.executable, "-m", "grid_silicon", "system-load", "--compare"]
+    result = subprocess.run([*command, "2026-10", "2026-11"], check=True, capture_output=True, text=True)
+    assert "approved +0 MW, sum of individual peaks -282 MW, remainder +282 MW" in result.stdout
+    assert subprocess.run([*command, "2026-11", "2026-10"], capture_output=True).returncode != 0
+
+
 def _ingest(fixture_dir: Path, tmp_path: Path) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [

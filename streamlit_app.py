@@ -11,11 +11,14 @@ branch main, main file streamlit_app.py.
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import streamlit as st
 
 REPO = Path(__file__).resolve().parent
+sys.path.insert(0, str(REPO / "src"))
+from grid_silicon.ercot import compare_system_load
 REPORTS = REPO / "reports"
 
 
@@ -96,6 +99,12 @@ if shown:
 st.subheader("ERCOT approved capacity and measured load")
 system = json.loads((REPO / "data/ercot-approved-load.json").read_text(encoding="utf-8"))
 st.caption(system["scope"])
+months = [row["month"] for row in system["observations"]]
+start, end = st.select_slider("Compare two months", options=months, value=(months[-2], months[-1]))
+if start == end:
+    st.info("Choose two different months to compare.")
+else:
+    st.write(compare_system_load(system["observations"], start, end))
 st.dataframe(
     [
         {"month": row["month"], "approved MW": row["approved_mw"],
@@ -105,6 +114,7 @@ st.dataframe(
     ], hide_index=True, use_container_width=True,
 )
 st.markdown(f"[{system['source_title']}]({system['source_url']})")
+st.markdown(f"[ERCOT November operational overview, page 9]({system['november_source']})")
 
 # ---------------------------------------------------------------------------
 # Run the real scoring engine live. This is not a viewer — the sliders below
@@ -116,8 +126,6 @@ st.subheader("score a project yourself")
 st.caption("drive the actual realness engine — `grid_silicon.scoring.compute_realness_score` — with your own inputs.")
 
 try:
-    import sys
-    sys.path.insert(0, str(REPO / "src"))
     from grid_silicon.models import EnergizationObservation, EvidenceItem, QueueProject
     from grid_silicon.scoring import STATUS_POINTS, compute_realness_score
 
