@@ -1,8 +1,8 @@
-# Tasks — 0001-foundation (grid-silicon)
+# Tasks: 0001-foundation (grid-silicon)
 
 Ordered for the first two to three PRs after this scaffold lands.
 
-## PR 1 — schema and ERCOT ingest
+## PR 1: schema and ERCOT ingest
 
 - [ ] Add `pyproject.toml` with `polars`, `pyarrow`, `pydantic`, `jsonschema`, `pytest`, `ruff`.
 - [ ] Add `schemas/realness-score.schema.json` with the v0 score row shape.
@@ -12,7 +12,7 @@ Ordered for the first two to three PRs after this scaffold lands.
 - [ ] Add `tests/test_ercot_queue.py` exercising the parser on the fixture.
 - [ ] Add `scripts/validate_schemas.py` and wire it as a local gate.
 
-## PR 2 — entity resolution and first score
+## PR 2: entity resolution and first score
 
 - [ ] Add `src/fusion/entity_resolution.py` with deterministic blocking plus name-similarity match.
 - [ ] Add `src/scoring/realness_score.py` implementing the documented v0 rubric.
@@ -20,7 +20,7 @@ Ordered for the first two to three PRs after this scaffold lands.
 - [ ] Add `tests/test_entity_resolution.py` with a hand-built five-project fixture.
 - [ ] Add `tests/test_realness_score.py` covering boundary cases (0, 100, missing-evidence).
 
-## PR 3 — render and eval
+## PR 3: render and eval
 
 - [ ] Add `src/render/cytoscape_export.py`.
 - [ ] Add `src/render/report.py` plus `src/render/templates/monthly_iso.md.j2`.

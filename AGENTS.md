@@ -1,4 +1,4 @@
-# AGENTS.md — grid-silicon
+# AGENTS.md: grid-silicon
 
 Operating contract for AI agents (Claude, Codex, Cursor) working in this
 repo. Conventions match the AthenaTheOwl portfolio so an agent already
@@ -46,4 +46,4 @@ Will land in spec `0002-gates`. The intended chain:
   repo only consumes public sources.
 - Non-US ISOs in v0. PJM, MISO, CAISO, SPP arrive after ERCOT lands.
 - A general data-center directory. The product is the realness score
-  and its evidence — not a CRM of facilities.
+  and its evidence, not a CRM of facilities.

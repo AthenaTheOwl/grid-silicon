@@ -69,7 +69,7 @@ Lone Star Compute Campus                +240MW            -240MW        +24pts  
 
 `streamlit_app.py` is the same result as a page you can poke: the realness table,
 the announced/energized/phantom split, the evidence per project, and a scorer you
-can drive yourself — move the observed megawatts, advance the interconnection
+can drive yourself: move the observed megawatts, advance the interconnection
 status, watch the score climb from "mostly form" to "mostly real." It reads the
 committed report. No network, no secrets.
 
@@ -78,7 +78,7 @@ python -m pip install -r requirements.txt
 streamlit run streamlit_app.py
 ```
 
-Live: deploy on [Streamlit Community Cloud](https://share.streamlit.io) — new app,
+Live: deploy on [Streamlit Community Cloud](https://share.streamlit.io), new app,
 repo `AthenaTheOwl/grid-silicon`, branch `main`, main file `streamlit_app.py`.
 
 <!-- once deployed: [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://<your-app>.streamlit.app) -->
@@ -88,14 +88,14 @@ repo `AthenaTheOwl/grid-silicon`, branch `main`, main file `streamlit_app.py`.
 grid-silicon is the data floor under the energy line. The others build on the same
 project graph:
 
-- [interconnect-alpha](https://github.com/AthenaTheOwl/interconnect-alpha) — the
+- [interconnect-alpha](https://github.com/AthenaTheOwl/interconnect-alpha): the
   survival model: probability a queued project ever reaches commercial operation.
-- [site-atlas](https://github.com/AthenaTheOwl/site-atlas) — the civic-data front
+- [site-atlas](https://github.com/AthenaTheOwl/site-atlas): the civic-data front
   end over the same queue.
-- [ratepayer-exposure](https://github.com/AthenaTheOwl/ratepayer-exposure) — what
+- [ratepayer-exposure](https://github.com/AthenaTheOwl/ratepayer-exposure): what
   the buildout does to one household's power bill.
 - [chip-supply-chain-map](https://github.com/AthenaTheOwl/chip-supply-chain-map) /
-  [fab-risk-radar](https://github.com/AthenaTheOwl/fab-risk-radar) — the silicon
+  [fab-risk-radar](https://github.com/AthenaTheOwl/fab-risk-radar), the silicon
   side of the same demand curve.
 
 ## Run it in full

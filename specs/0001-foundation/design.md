@@ -1,4 +1,4 @@
-# Design — 0001-foundation (grid-silicon)
+# Design: 0001-foundation (grid-silicon)
 
 ## Shape
 
@@ -13,22 +13,22 @@ Cytoscape JSON.
 
 ### Ingest (`src/fusion/`)
 
-- `ercot_queue.py` — reads the ERCOT large-load interconnection queue
+- `ercot_queue.py`: reads the ERCOT large-load interconnection queue
   CSV/XLS export, normalizes column names, writes
   `data/raw/ercot/<snapshot_date>/queue.parquet`.
-- `permits.py` — reads county-level building and electrical permit
+- `permits.py`: reads county-level building and electrical permit
   filings for ERCOT counties. v0 supports a small set; the schema
   carries an extensible `jurisdiction` field.
-- `equipment_orders.py` — reads disclosed transformer and switchgear
+- `equipment_orders.py`: reads disclosed transformer and switchgear
   backlogs from public-filing extracts. Cross-references against the
   shared `chip-supply-chain-map` export when relevant.
-- `entity_resolution.py` — joins the above into a single project graph.
+- `entity_resolution.py`: joins the above into a single project graph.
   Uses deterministic blocking on (state, county, ~10-km grid cell) plus
   string similarity on project names. Outputs `data/projects.parquet`.
 
 ### Scoring (`src/scoring/`)
 
-- `realness_score.py` — takes `data/projects.parquet` plus the per-source
+- `realness_score.py`: takes `data/projects.parquet` plus the per-source
   evidence parquets and emits a per-project 0–100 score. The rubric
   starts as a documented weighted sum across five evidence categories
   (queue maturity, permit progression, equipment commitments, site
@@ -37,14 +37,14 @@ Cytoscape JSON.
 
 ### Render (`src/render/`)
 
-- `cytoscape_export.py` — emits a Cytoscape JSON graph of projects,
+- `cytoscape_export.py`: emits a Cytoscape JSON graph of projects,
   evidence items, and counterparties.
-- `report.py` — emits `reports/YYYY-MM-<iso>.md` from the scored
+- `report.py`: emits `reports/YYYY-MM-<iso>.md` from the scored
   parquet plus a Jinja template under `src/render/templates/`.
 
 ### Eval (`eval/`)
 
-- `brier_backtest.py` — replays the scorer against the 2018–2023 ERCOT
+- `brier_backtest.py`: replays the scorer against the 2018–2023 ERCOT
   cohort and prints a Brier score against actual energization outcomes.
   Compared against an announced-as-COD baseline.
 

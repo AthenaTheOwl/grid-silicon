@@ -1,4 +1,4 @@
-# Acceptance — 0001-foundation (grid-silicon)
+# Acceptance: 0001-foundation (grid-silicon)
 
 v0 is done when the following commands all succeed on a clean clone.
 
@@ -38,6 +38,6 @@ uv run python scripts/traceability.py
 
 - Coverage of any ISO other than ERCOT.
 - A web interface beyond a static Cytoscape viewer.
-- Real-time or weekly refresh — the first cadence is monthly.
-- Calibrated probabilities beyond the v0 rubric — calibration is the
+- Real-time or weekly refresh: the first cadence is monthly.
+- Calibrated probabilities beyond the v0 rubric: calibration is the
   job of `interconnect-alpha` once it lands.
