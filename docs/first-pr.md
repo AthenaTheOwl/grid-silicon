@@ -1,4 +1,4 @@
-# First PR — grid-silicon
+# First PR: grid-silicon
 
 The literal first PR after the scaffold. Scope kept narrow so review
 is fast and gates are real on day one.
@@ -15,26 +15,26 @@ first gate that enforces them.
 
 ## Files added
 
-- `pyproject.toml` — project metadata; deps: `polars`, `pyarrow`,
+- `pyproject.toml`: project metadata; deps: `polars`, `pyarrow`,
   `pydantic`, `jsonschema`, `pytest`, `ruff`.
-- `src/gridsilicon/__init__.py` — package marker; exposes `__version__`.
+- `src/gridsilicon/__init__.py`: package marker; exposes `__version__`.
 - `src/gridsilicon/fusion/__init__.py`
-- `src/gridsilicon/fusion/ercot_queue.py` — pure parser. Inputs the
+- `src/gridsilicon/fusion/ercot_queue.py`: pure parser. Inputs the
   ERCOT public CSV; outputs a `polars.DataFrame` with the normalized
   columns `project_id_raw`, `project_name`, `county`, `mw_requested`,
   `requested_in_service`, `status_code`, `last_updated`.
-- `schemas/realness-score.schema.json` — v0 score row shape with
+- `schemas/realness-score.schema.json`: v0 score row shape with
   `project_id`, `iso`, `quarter`, `realness_score`, `evidence_ids`.
-- `schemas/evidence-item.schema.json` — `evidence_id`, `project_id`,
+- `schemas/evidence-item.schema.json`: `evidence_id`, `project_id`,
   `source`, `source_url`, `extracted_on`, `category`, `weight`.
-- `data/raw/ercot/2026-06-15/queue.csv.example` — small fixture, six
+- `data/raw/ercot/2026-06-15/queue.csv.example`: small fixture, six
   rows, hand-curated for tests; not the full snapshot.
-- `tests/test_ercot_queue.py` — parses the fixture, asserts column
+- `tests/test_ercot_queue.py`: parses the fixture, asserts column
   set, types, and that no row drops out silently.
-- `scripts/validate_schemas.py` — walks `schemas/` and any
+- `scripts/validate_schemas.py`: walks `schemas/` and any
   `data/scores/**/*.parquet` and validates against the registered
   schemas; exits 1 on any mismatch.
-- `.github/.gitkeep` — placeholder so the directory exists before CI
+- `.github/.gitkeep`: placeholder so the directory exists before CI
   lands in a later PR.
 
 ## Files not in this PR

@@ -1,4 +1,4 @@
-# Requirements — 0001-foundation (grid-silicon)
+# Requirements: 0001-foundation (grid-silicon)
 
 Brand prefix: `GRDS`.
 
