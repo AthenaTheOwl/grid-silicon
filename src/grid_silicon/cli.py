@@ -44,6 +44,8 @@ def _run_system_load(args: argparse.Namespace) -> int:
         print(f"{row['month']:<9}{approved:>13,}{observed:>18,}{approved - observed:>16,}")
     print(f"Source: {data['source_title']} ({data['published_on']})\n{data['source_url']}")
     print(f"November observation (published 2026-12-17): {data['november_source']}")
+    notice = data["approval_notice"]
+    print(f"Approvals (notice of {notice['published_on']}): {notice['finding']} {notice['limit']}\n{notice['source_url']}")
     return 0
 
 

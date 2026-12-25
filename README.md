@@ -3,7 +3,11 @@
 Texas large loads had approval to draw 9,456 MW in September, October and November.
 Their individual monthly peaks summed to 4,132 MW, then 5,115 MW, then 4,833 MW.
 October's 983 MW rise gave back 282 MW in November. A planner using approved MW
-alone would have missed both moves. [October overview, p. 9](https://www.ercot.com/files/docs/2026/11/17/ERCOT-Monthly-Operational-Overview-October-2026.pdf#page=9) · [November overview, p. 9](https://www.ercot.com/files/docs/2026/12/17/ERCOT-Monthly-Operational-Overview-November-2026.pdf#page=9)
+alone would have missed both moves. ERCOT had paused approvals for large-load data centers after an August 3
+letter from the governor. The overviews do not say how much of the flat total comes
+from that. On December 18 ERCOT said it would [take requests again](https://www.ercot.com/services/comm/mkt_notices/M-E121826-01)
+for loads that passed its Batch Zero check as base load. Watch the next monthly
+overviews for a rise. [October overview, p. 9](https://www.ercot.com/files/docs/2026/11/17/ERCOT-Monthly-Operational-Overview-October-2026.pdf#page=9) · [November overview, p. 9](https://www.ercot.com/files/docs/2026/12/17/ERCOT-Monthly-Operational-Overview-November-2026.pdf#page=9)
 
 ## What it does
 

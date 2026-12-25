@@ -3,6 +3,13 @@
   "source_title": "ERCOT Monthly Operational Overview, October 2026, page 9",
   "published_on": "2026-11-17",
   "november_source": "https://www.ercot.com/files/docs/2026/12/17/ERCOT-Monthly-Operational-Overview-November-2026.pdf#page=9",
+  "approval_notice": {
+    "published_on": "2026-12-18",
+    "source_url": "https://www.ercot.com/services/comm/mkt_notices/M-E121826-01",
+    "retrieved_on": "2026-12-25",
+    "finding": "ERCOT paused approvals to energize large-load data centers after Governor Abbott's August 3, 2026 letter. It now takes requests again for loads classed as base load that passed its Batch Zero check.",
+    "limit": "The monthly overviews do not say how much of the flat approved total since August comes from the pause."
+  },
   "scope": "All ERCOT large loads approved to energize. Observed MW sum each load's own monthly peak. Individual peaks can occur at different times.",
   "observations": [
     {"month": "2025-12", "approved_mw": 8786, "observed_peak_sum_mw": 4011},
