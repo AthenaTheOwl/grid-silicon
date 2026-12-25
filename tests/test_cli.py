@@ -59,6 +59,8 @@ def test_system_load_reports_measured_aggregate_separately_from_projects() -> No
     assert "Individual peaks can occur at different times" in result.stdout
     assert "2026-11-17" in result.stdout
     assert "Lone Star" not in result.stdout
+    assert "paused approvals to energize large-load data centers" in result.stdout
+    assert "M-E121826-01" in result.stdout
 
 
 def test_compare_approved_and_observed_load():

@@ -115,6 +115,9 @@ st.dataframe(
 )
 st.markdown(f"[{system['source_title']}]({system['source_url']})")
 st.markdown(f"[ERCOT November operational overview, page 9]({system['november_source']})")
+notice = system["approval_notice"]
+st.markdown(f"**Why approvals may have stopped moving.** {notice['finding']} {notice['limit']} "
+            f"[ERCOT notice, {notice['published_on']}]({notice['source_url']})")
 
 # ---------------------------------------------------------------------------
 # Run the real scoring engine live. This is not a viewer — the sliders below
